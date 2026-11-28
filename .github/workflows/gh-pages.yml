@@ -31,7 +31,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@main
       - uses: denoland/setup-deno@v2
         with:
           deno-version: vx.x.x
@@ -42,8 +42,8 @@ jobs:
           deno --version
           deno info _config.ts || true
           deno task lume
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@main
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@main
